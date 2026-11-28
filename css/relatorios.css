@@ -5,19 +5,18 @@
 
 /*--- Destaque ---*/
 
-#header-user-p-admin {
+.header-user-p-admin {
     color: #ffbb00;
 }
-.nav-admin {
+.header-user-botao-admin {
     color: #ffbb00;
-    border-color: transparent transparent #7b5c06 transparent;
 }
-.nav-admin:hover {
-    color: #ffd152;
-    border-color: transparent transparent #ffbb00 transparent;
-
+.header-user-botao-admin-in:active {
+    border-color: #ffbb00 !important;
 }
-
+.header-user-botao-admin-in {
+    border-color: #ffbb00 !important;
+}
 /*--- Relatórios e Buscas ---*/
 
 #relatorios {
@@ -58,6 +57,7 @@
     height: fit-content;
     align-self: center;
     margin: 20px;
+    overflow: scroll;
 }
 #busca-clientes h2 {
     font-size: 2.5em;
@@ -108,6 +108,7 @@
     height: fit-content;
     align-self: center;
     margin: 20px;
+    overflow: scroll;
 }
 #busca-compras h2 {
     font-size: 2.5em;

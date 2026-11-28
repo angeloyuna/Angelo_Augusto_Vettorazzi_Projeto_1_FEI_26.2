@@ -15,9 +15,10 @@
             <h1>Enna's Fishing Wares</h1>
         </section>
         <section id="header-user">
-            <a href="cadastro.html" id="header-cadastro-login-perfil-in">Cadastro</a>
-            <a href="login.html">Login</a>
-            <a href="perfil.html" hidden>Perfil</a>
+            <p id="header-user-usuario-nome"></p>
+            <a id="header-user-botao-cadastro" class="header-user-botao-cadastro-in" href="cadastro.html" hidden>Cadastrar</a>
+            <a id="header-user-botao-login" href="login.html" hidden>Entrar</a>
+            <a id="header-user-botao-perfil" href="perfil.html" hidden>Meu perfil</a>
             <button id="header-user-abrir-menu"><img src="../img/header/menu.png" alt="Ícone de Menu"></button>
         </section>
     </header>
@@ -27,23 +28,43 @@
     </nav>
     <main id="usuario-cadastro-login">
         <section id="caixa-cadastro-login">
-            <h2>Cadastro</h2>
-            <form id="form-cadastro" class="form-cadastro-login-elements">
-                <label for="input-cadastro-nome">Nome</label>
-                <input id="input-cadastro-nome" type="label" required nome="cadastroNome">
+            <h2 id="cadastro-header">Cadastro</h2>
+            <form id="form-cadastro" class="form-cadastro-login-elements" onsubmit="handleRedirect(event)">
+                <label for="input-cadastro-nome">Nome Completo</label>
+                <p>(Mínimo de 3 caracteres, com nome e sobrenome)</p>
+                <input id="input-cadastro-nome" type="label" required minlength="3" nome="cadastroNome">
+                <p id="mensagem-erro-cadastro-nome-formato" class="mensagem-erro">Necessário inserir no mínimo 3 carácteres</p>
                 <label for="input-cadastro-cpf">CPF</label>
-                <p>(Apenas números)</p>
-                <input id="input-cadastro-cpf" type="label" required pattern="[0-9]{11}" placeholder="Ex: 12312312355" name="cadastroCPF">
+                <input id="input-cadastro-cpf" type="label" required pattern="\d{3}.\d{3}.\d{3}-\d{2}" placeholder="Ex: 000.000.000-00" name="cadastroCPF">
+                <p id="mensagem-erro-cadastro-cpf-digitos" class="mensagem-erro">Necessário inserir todos os 11 dígitos</p>
+                <p id="mensagem-erro-cadastro-cpf-usado" class="mensagem-erro">CPF já em uso por outro usuário</p>
                 <label for="input-cadastro-email">E-mail</label>
                 <input id="input-cadastro-email" type="email" required placeholder="Ex: nome@exemplo.com" nome="cadastroEmail">
+                <p id="mensagem-erro-cadastro-email-formato" class="mensagem-erro">Necessário inserir e-mail com formato válido</p>
+                <p id="mensagem-erro-cadastro-email-usado" class="mensagem-erro">E-mail já em uso por outro usuário</p>
+                <label for="input-cadastro-telefone">Telefone</label>
+                <input id="input-cadastro-telefone" type="tel" required placeholder="Ex: +55 (48) 0000-0000" pattern="\+\d{2}\s\(\d{2}\)\s\d{4}-\d{4}" nome="cadastroTelefone">
+                <p id="mensagem-erro-cadastro-telefone-formato" class="mensagem-erro">Necessário inserir telefone com formato válido</p>
                 <label for="input-cadastro-senha">Senha</label>
-                <p>(Mínimo de 8 caracteres)</p>
+                <p>(Mínimo de 8 caracteres, com letras e números)</p>
                 <input id="input-cadastro-senha" type="password" required minlength="8" nome="cadastroSenha">
+                <p id="mensagem-erro-cadastro-senha-formato" class="mensagem-erro">Necessário inserir senha com formato válido</p>
+                <div id="forca-senha">
+                    <p id="forca-senha-texto">Força da Senha:</p>
+                    <p id="forca-senha-barra">Senha inválida</p>
+                </div>
                 <label for="input-cadastro-confirmacao-senha">Confirmação de Senha</label>
                 <input id="input-cadastro-confirmacao-senha" type="password" required minlength="8" nome="cadastroConfirmacaoSenha">
+                <p id="mensagem-erro-cadastro-confirmacao-senha" class="mensagem-erro">Necessário equivaler a senha digitada com a de cima</p>
                 <a href="login.html">Já possui uma conta? Faça o login aqui</a>
                 <button id="botao-cadastro-submeter" type="submit" name="submeterCadastro">Criar conta</button>
             </form>
+            <script>
+                function handleRedirect(event) {
+                    event.preventDefault(); // Stops the default form reload
+                    window.location.href = "../html/perfil.html";
+                }
+            </script>
         </section>
     </main>
     <footer>
@@ -73,5 +94,10 @@
             </form>
         </section>
     </footer>
+    <script type="module" src="../js/storage.js"></script>
+    <script type="module" src="../js/clientes.js"></script>
+    <script type="module" src="../js/utils.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/ui.js"></script>
 </body>
 </html>

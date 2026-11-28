@@ -20,12 +20,13 @@
 }
 .info-produto {
     display: grid;
-    grid-template-rows: 60% 2% 24% 14%;
+    grid-template-rows: 60% 0.1% 10% 18% 12%;
     border: 3px solid #b0d7fc;
     width: 310px;
     height: 460px;
     margin: 20px; 
     text-align: center;
+    background-color: #1b3c5a;
 }
 .info-produto img {
     object-fit: contain;
@@ -34,23 +35,19 @@
     background-color: #09233e;
 }
 .info-produto hr {
-    height: 100%;
     background-color: #1b3c5a;
     margin: 0px;
 }
-.titulo-desc-produto, .preco-botao-produto {
-    background-color: #1b3c5a;
+.info-produto h3 {
+    margin-top: 10px;
 }
-.titulo-desc-produto p{
-    margin-left: 10px;
-    overflow: scroll;
-}
-.titulo-desc-produto h3 {
-    margin: 15px;
+.info-produto p {
+    margin: 7px;
+    overflow-y: scroll;
 }
 .preco-botao-produto h4 {
     display: inline-flex;
-    margin: 20px;
+    margin-top: 10px;
 }
 
 /*--- Descrição da Loja ---*/
@@ -118,6 +115,36 @@
     height: 60px;
     width: 96%;
 }
+.mensagem-erro {
+    display: none !important;
+    color: red !important;
+    margin: -10px 0px 10px 30px !important;
+    font-weight: bold;
+}
+#forca-senha {
+    display: grid !important;
+    margin: 0px 0px 10px 20px !important;
+    grid-template-columns: 20% 78%;
+    font-size: 1em;
+    text-align: center;
+}
+
+#forca-senha-barra {
+    display: inline-flex;
+    justify-content: center;
+    border-radius: 50px;
+    font-weight: bolder;
+    border: 2px solid;
+    border-color: #b0d7fc;
+    background-color: #06182a;
+    color: white;
+}
+#forca-senha-barra-fragil {
+    background-color: orangered;
+}
+.revelado {
+    display: block !important;
+}
 
 /*
     ==================================================
@@ -141,12 +168,12 @@
     height: 50%;
     overflow: scroll;
 }
-#perfil-editar-dados {
+#perfil-editar-dados, #perfil-dados-atuais, #perfil-configuracoes-avancadas {
     border: 2px solid #b0d7fc;
     background-color: #09233e;
     margin: 20px;
 }
-#perfil-editar-dados h2 {
+#perfil-editar-dados h2, #perfil-dados-atuais h2, #perfil-configuracoes-avancadas h2 {
     font-size: 2.5em;
     margin: 20px;
     text-align: center;
@@ -154,29 +181,107 @@
 #perfil-id::placeholder {
     color: #b0d7fc;
 }
-.form-editar-dados-perfil-elements input, .form-editar-dados-perfil-elements button, .form-editar-dados-perfil-elements label {
+.form-dados-perfil-elements input, .form-dados-perfil-elements button, .form-dados-perfil-elements label {
     font-size: 1.75em;
     margin: 25px;
 }
-.form-editar-dados-perfil-elements label {
+.form-dados-perfil-elements label {
     margin-right: 5px;
 }
-.form-editar-dados-perfil-elements p {
+.form-dados-perfil-elements p {
     display: inline;
     font-size: 1em;
     margin: 0px;
     color: #73a4d2;
 }
-.form-editar-dados-perfil-elements a {
+.form-dados-perfil-elements a {
     margin: 20px;
 }
-.form-editar-dados-perfil-elements input {
-    width: 95%;
+.form-dados-perfil-elements input {
+    width: 92%;
 }
-.form-editar-dados-perfil-elements button {
+.form-dados-perfil-elements button {
     margin-top: 20px;
     height: 60px;
     width: 95%;
+}
+#botoes-perfil-dados-atuais {
+    display: inline-flex;
+    width: 100%;
+}
+#botao-perfil-editar-dados {
+    margin-right: 10px;
+}
+#botao-perfil-configuracoes-avancadas {
+    margin-left: 10px;
+    font-size: 1.6em;
+}
+#perfil-editar-dados-senha {
+    display: grid;
+    grid-template-columns: 65% 30%;
+}
+#perfil-editar-dados-senha button {
+    margin: 45px 45px 45px 20px;    
+}
+#botoes-perfil-editar {
+    display: inline-flex;
+    width: 100%;
+}
+#botao-perfil-editar-cancelar {
+    margin-right: 10px;
+}
+#botao-perfil-editar-salvar {
+    margin-left: 10px;
+}
+#perfil-editar-senha-inserir {
+    display: none;
+}
+#perfil-editar-senha-nova {
+    grid-column: span 2;
+    display: none;
+}
+#botao-perfil-cancelar-edicao-senha {
+    display: none;
+}
+#perfil-configuracoes-avancadas h3 {
+    font-size: 1.8em;
+    margin: 20px;
+}
+#perfil-configuracoes-avancadas p {
+    display: block;
+    font-size: 1.3em;
+    margin: 30px;
+    margin-left: 50px;
+}
+#area-exclusao-conta {
+    border: 2px solid red;
+    background-color: #06182a;
+    margin: 20px;
+    margin-bottom: revert;
+}
+#area-exclusao-conta h3 {
+    color: red
+}
+#area-exclusao-conta p {
+    color: red;
+}
+#area-exclusao-conta input {
+    background-color: #040f1b;
+}
+#area-exclusao-conta button {
+    background-color: rgb(195, 0, 0);
+}
+#area-exclusao-conta button:hover {
+    background-color: rgb(115, 1, 1);
+}
+#perfil-excluir-conta-dialogo {
+    color: #b0d7fc;
+    border-color: red;
+    background-color: #040f1b;
+}
+#botao-perfil-excluir-conta-cancelar {
+    background-color: #b0d7fc !important;
+    margin-top: 0px;
 }
 
 /*
@@ -185,7 +290,7 @@
     ==============================
 */
 
-/*--- Catálogo ---*/
+/*-- Catálogo ---*/
 
 #loja-catalogo {
     display: grid;
@@ -240,12 +345,13 @@
 }
 .info-produto-catalogo {
     display: grid;
-    grid-template-rows: 60% 2% 24% 14%;
+    grid-template-rows: 60% 0.1% 10% 18% 12%;
     border: 3px solid #b0d7fc;
     width: 280px;
     height: 460px;
     margin: 10px; 
     text-align: center;
+    background-color: #1b3c5a;
 }
 .info-produto-catalogo img {
     object-fit: contain;
@@ -254,10 +360,22 @@
     background-color: #09233e;
 }
 .info-produto-catalogo hr {
-    height: 100%;
     background-color: #1b3c5a;
     margin: 0px;
 }
+.info-produto-catalogo h3 {
+    margin-top: 10px;
+    font-size: 1.3em;
+}
+.info-produto-catalogo p {
+    margin: 7px;
+    overflow-y: scroll;
+}
+.preco-botao-produto h4 {
+    display: inline-flex;
+    margin-top: 10px;
+}
+
 
 /*--- Carrinho ---*/
 

@@ -154,7 +154,7 @@ header {
 #header-user a:active {
     border-color: #b0d7fc;
 }
-#header-cadastro-login-perfil-in {
+.header-user-botao-cadastro-in, .header-user-botao-login-in, .header-user-botao-perfil-in {
     border-color: #b0d7fc !important;
 }
 

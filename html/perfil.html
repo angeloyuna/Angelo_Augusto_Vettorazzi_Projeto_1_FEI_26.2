@@ -15,10 +15,10 @@
             <h1>Enna's Fishing Wares</h1>
         </section>
         <section id="header-user">
-            <p>Usuário: Yuna</p>
-            <a href="cadastro.html" hidden>Cadastro</a>
-            <a href="login.html" hidden>Login</a>
-            <a href="perfil.html" id="header-cadastro-login-perfil-in">Perfil</a>
+            <p id="header-user-usuario-nome"></p>
+            <a id="header-user-botao-cadastro" href="cadastro.html" hidden>Cadastrar</a>
+            <a id="header-user-botao-login" href="login.html" hidden>Entrar</a>
+            <a id="header-user-botao-perfil" class="header-user-botao-perfil-in" href="perfil.html" hidden>Meu perfil</a>
             <button id="header-user-abrir-menu"><img src="../img/header/menu.png" alt="Ícone de Menu"></button>
         </section>
     </header>
@@ -86,24 +86,98 @@
                 </tbody>
             </table>
         </aside>
-        <aside id="perfil-editar-dados">
-            <h2>Edição de Dados</h2>
-            <form id="form-editar-dados-perfil" class="form-editar-dados-perfil-elements">
+        <aside id="perfil-dados-atuais">
+            <h2>Dados Atuais</h2>
+            <form id="form-dados-atuais-perfil" class="form-dados-perfil-elements">
                 <label>ID</label>
-                <input id="perfil-id" type="label" disabled placeholder="C001">
+                <input id="perfil-id" type="label" disabled>
+                <label for="perfil-dados-atuais-nome">Nome</label>
+                <input id="perfil-dados-atuais-nome" type="label" disabled name="dadoAtualNome">
+                <label for="perfil-dados-atuais-cpf">CPF</label>
+                <input id="perfil-dados-atuais-cpf" type="label" disabled name="dadoAtualCPF">
+                <label for="perfil-dados-atuais-email">E-mail</label>
+                <input id="perfil-dados-atuais-email" type="email" disabled name="dadoAtualEmail">
+                <label for="perfil-dados-atuais-telefone">Telefone</label>
+                <input id="perfil-dados-atuais-telefone" type="tel" disabled name="dadoAtualTelefone">
+                <label for="perfil-dados-atuais-senha">Senha</label>
+                <input id="perfil-dados-atuais-senha" type="password" disabled name="dadoAtualSenha">
+                <div id="botoes-perfil-dados-atuais">
+                    <button id="botao-perfil-editar-dados" type="button" name="editarDados">Editar dados</button>
+                    <button id="botao-perfil-configuracoes-avancadas" type="button" name="configuracoesAvancadas">Configurações Avançadas</button>
+                </div>
+            </div>
+            </form>
+        </aside>
+        <aside hidden id="perfil-editar-dados">
+            <h2>Edição de Dados</h2>
+            <form id="form-editar-dados-perfil" class="form-dados-perfil-elements">
                 <label for="perfil-editar-nome">Nome</label>
-                <input id="perfil-editar-nome" type="label" required nome="editarNome">
+                <input id="perfil-editar-nome" required type="label" minlength="3" name="editarNome">
+                <p id="mensagem-erro-editar-nome-formato" class="mensagem-erro">Necessário inserir no mínimo 3 carácteres</p>
                 <label for="perfil-editar-cpf">CPF</label>
-                <p>(Apenas números)</p>
-                <input id="perfil-editar-cpf" type="label" required pattern="[0-9]{11}" placeholder="Ex: 12312312355" name="editarCPF">
+                <input id="perfil-editar-cpf" required type="label" pattern="\d{3}.\d{3}.\d{3}-\d{2}" placeholder="Ex: 000.000.000-00" name="editarCPF">
+                <p id="mensagem-erro-editar-cpf-digitos" class="mensagem-erro">Necessário inserir todos os 11 dígitos</p>
+                <p id="mensagem-erro-editar-cpf-usado" class="mensagem-erro">CPF já em uso por outro usuário</p>
                 <label for="perfil-editar-email">E-mail</label>
-                <input id="perfil-editar-email" type="email" required placeholder="Ex: nome@exemplo.com" nome="editarEmail">
-                <label for="perfil-editar-senha">Senha</label>
-                <p>(Mínimo de 8 caracteres)</p>
-                <input id="perfil-editar-senha" type="password" required minlength="8" nome="editarSenha">
-                <label for="perfil-editar-confirmacao-senha">Confirmação de Senha</label>
-                <input id="perfil-editar-confirmacao-senha" type="password" required minlength="8" nome="editarConfirmacaoSenha">
-                <button id="botao-perfil-editar-dados" type="submit" name="submeterEdicao">Editar dados</button>
+                <input id="perfil-editar-email" required type="email" placeholder="Ex: nome@exemplo.com" name="editarEmail">
+                <p id="mensagem-erro-editar-email-formato" class="mensagem-erro">Necessário inserir e-mail com formato válido</p>
+                <p id="mensagem-erro-editar-email-usado" class="mensagem-erro">E-mail já em uso por outro usuário</p>
+                <label for="perfil-editar-telefone">Telefone</label>
+                <input id="perfil-editar-telefone" required type="tel" placeholder="Ex: +55 (48) 0000-0000" pattern="\+\d{2}\s\(\d{2}\)\s\d{4}-\d{4}" name="editarTelefone">
+                <p id="mensagem-erro-editar-telefone-formato" class="mensagem-erro">Necessário inserir telefone com formato válido</p>
+                <div id="perfil-editar-dados-senha">
+                    <div>
+                        <div id="perfil-editar-senha-atual">
+                            <label for="perfil-editar-senha">Senha</label>
+                            <p>(Mínimo de 8 caracteres, com letras e números)</p>
+                            <input id="perfil-editar-senha" type="password" disabled minlength="8" name="editarSenhaAtual">
+                        </div>
+                        <div id="perfil-editar-senha-inserir">
+                            <label for="perfil-editar-inserir-senha">Insira sua Senha</label>
+                            <input id="perfil-editar-inserir-senha" required type="password" minlength="8" name="editarInserirSenha">
+                            <p id="mensagem-erro-editar-inserir-senha" class="mensagem-erro">Senha incorreta</p>
+                        </div>
+                    </div>
+                    <button id="botao-perfil-editar-senha" type="button">Editar Senha</button>
+                    <button id="botao-perfil-cancelar-edicao-senha" type="button">Cancelar</button>
+                    <div id="perfil-editar-senha-nova">
+                        <label for="perfil-editar-nova-senha">Nova Senha</label>
+                        <p>(Mínimo de 8 caracteres, com letras e números)</p>
+                        <input id="perfil-editar-nova-senha" required type="password" minlength="8" name="editarNovaSenha">
+                        <p id="mensagem-erro-editar-senha-formato" class="mensagem-erro">Necessário inserir senha com formato válido</p>
+                        <div id="forca-senha">
+                            <p id="forca-senha-texto">Força da Senha:</p>
+                            <p id="forca-senha-barra">Senha inválida</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="botoes-perfil-editar">
+                    <button id="botao-perfil-editar-cancelar" type="button" name="cancelarEdicao">Cancelar</button>
+                    <button id="botao-perfil-editar-salvar" type="button" name="salvarEdicao">Salvar</button>
+                </div>
+            </form>
+        </aside>
+        <aside hidden id="perfil-configuracoes-avancadas">
+            <h2>Configurações Avançadas</h2>
+            <form id="form-dados-configuracoes-avancadas-perfil" class="form-dados-perfil-elements">
+                <div id="area-exclusao-conta">
+                    <h3>Exclusão de Conta</h3>
+                    <p>É necessário inserir a sua senha duas vezes para fazer a exclusão, e excluindo a sua conta não deleterá o histórico de compras associado a ela.</p>
+                    <label for="perfil-excluir-conta-senha">Senha</label>
+                    <input id="perfil-excluir-conta-senha" type="password" required name="excluirContaSenha">
+                    <p id="mensagem-erro-excluir-conta-senha" class="mensagem-erro">Senha incorreta</p>
+                    <button id="botao-perfil-excluir-conta" type="button" required name="excluirConta">Excluir Conta</button>
+                    <dialog id="perfil-excluir-conta-dialogo">
+                        <p>Você tem <b>absoluta</b> certeza que gostaria de <b>excluir sua conta?</b> Se sim, insira sua senha novamente para confirmar.</p>
+                        <label for="perfil-excluir-conta-confirmacao-senha">Senha</label>
+                        <input id="perfil-excluir-conta-confirmacao-senha" type="password" required name="excluirContaConfirmacaoSenha">
+                        <p id="mensagem-erro-excluir-conta-confirmacao-senha" class="mensagem-erro">Senha incorreta</p>
+                        <button id="botao-perfil-excluir-conta-confirmacao" type="button" name="excluirContaConfirmacao">Excluir Conta</button>
+                        <button id="botao-perfil-excluir-conta-cancelar" type="button" name="excluirContaCancelar">Cancelar</button>
+                    </dialog>
+                </div>
+                <button id="botao-perfil-sair-configuracoes-avancadas" type="button" name="sairConfiguracoesAvancadas">Sair</button>
+            </div>
             </form>
         </aside>
     </main>
@@ -134,5 +208,8 @@
             </form>
         </section>
     </footer>
+    <script type="module" src="../js/clientes.js"></script>
+    <script type="module" src="../js/utils.js"></script>
+    <script type="module" src="../js/ui.js"></script>
 </body>
 </html>
