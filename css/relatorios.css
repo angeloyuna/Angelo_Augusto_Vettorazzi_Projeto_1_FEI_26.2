@@ -9,9 +9,10 @@
     color: #ffbb00;
 }
 .header-user-botao-admin {
+    display: none;
     color: #ffbb00;
 }
-.header-user-botao-admin-in:active {
+.header-user-botao-admin:active {
     border-color: #ffbb00 !important;
 }
 .header-user-botao-admin-in {

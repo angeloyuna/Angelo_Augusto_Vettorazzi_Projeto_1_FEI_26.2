@@ -1,4 +1,6 @@
 
+// Variáveis
+
 function lerLocalStorageVar(key) {
     try {
         const localStorageVar = localStorage.getItem(key);
@@ -9,17 +11,32 @@ function lerLocalStorageVar(key) {
     }
 }
 
-export var indexPerfilLogado = lerLocalStorageVar("localIndexPerfilLogado");
-
 export function atualizarIndexPerfilLogado(id) {
 
-    if (id != undefined) {
+    if (id != undefined && !(Number.isInteger(id))) {
         let index = Number(id.slice(1));
         localStorage.setItem("localIndexPerfilLogado", (index - 1));
+    } else if (id != undefined && Number.isInteger(id)) {
+        localStorage.setItem("localIndexPerfilLogado", id);
     } else {
         localStorage.setItem("localIndexPerfilLogado", undefined);
     }
 }
+
+export function atualizarTentativasIncorretasLogin(tentativas) {
+    localStorage.setItem("localTentativasIncorretasLogin", tentativas);
+}
+
+export function atualizarIsLoginBloqueado(boolean) {
+    localStorage.setItem("localIsLoginBloqueado", boolean);
+}
+
+export var indexPerfilLogado = lerLocalStorageVar("localIndexPerfilLogado");
+export var tentativasIncorretasLogin = lerLocalStorageVar("localTentativasIncorretasLogin");
+export var isSessaoExpirada = lerLocalStorageVar("localIsSessaoExpirada");
+export var isLoginBloqueado = lerLocalStorageVar("localIsLoginBloqueado");
+
+// Arrays
 
 function lerLocalStorageArray(key) {
     try {
@@ -32,15 +49,22 @@ function lerLocalStorageArray(key) {
 }
 
 export var IDsCadastrados = lerLocalStorageArray("localIDsCadastrados");
+export var tiposPerfisCadastrados = lerLocalStorageArray("localTiposPerfisCadastrados")
 export var nomesCadastrados = lerLocalStorageArray("localNomesCadastrados");
 export var cpfCadastrados = lerLocalStorageArray("localCpfCadastrados");
 export var emailCadastrados = lerLocalStorageArray("localEmailCadastrados");
 export var telefonesCadastrados = lerLocalStorageArray("localTelefonesCadastrados");
 export var hashesCadastrados = lerLocalStorageArray("localHashesCadastrados");
 export var saltCadastrados = lerLocalStorageArray("localSaltCadastrados");
+export var perfisBloqueados = lerLocalStorageArray("localPerfisBloqueados")
+
 
 export function atualizarIDsCadastrados(array) {
     localStorage.setItem("localIDsCadastrados", JSON.stringify(array));
+}
+
+export function atualizarTiposPerfisCadastrados(array) {
+    localStorage.setItem("localTiposPerfisCadastrados", JSON.stringify(array));
 }
 
 export function atualizarNomesCadastrados(array) {
@@ -65,4 +89,8 @@ export function atualizarHashesCadastradas(array) {
 
 export function atualizarSaltCadastradas(array) {
     localStorage.setItem("localSaltCadastrados", JSON.stringify(array));
+}
+
+export function atualizarPerfisBloqueados(array) {
+    localStorage.setItem("localPerfisBloqueados", JSON.stringify(array));
 }

@@ -6,6 +6,7 @@
     <title>Cadastro - Enna's Fishing Wares</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/componentes.css">
+    <link rel="stylesheet" href="../css/relatorios.css">
     <link rel="stylesheet" href="../css/responsivo.css">
 </head>
 <body>
@@ -15,12 +16,19 @@
             <h1>Enna's Fishing Wares</h1>
         </section>
         <section id="header-user">
+            <p id="header-user-expiracao-sessao"></p>
             <p id="header-user-usuario-nome"></p>
             <a id="header-user-botao-cadastro" class="header-user-botao-cadastro-in" href="cadastro.html" hidden>Cadastrar</a>
             <a id="header-user-botao-login" href="login.html" hidden>Entrar</a>
             <a id="header-user-botao-perfil" href="perfil.html" hidden>Meu perfil</a>
-            <button id="header-user-abrir-menu"><img src="../img/header/menu.png" alt="Ícone de Menu"></button>
+            <a id="header-user-botao-relatorios" href="relatorios.html" class="header-user-botao-admin">Relatórios</a>
+            <button id="botao-header-user-abrir-menu" type="button"><img src="../img/header/menu.png" alt="Ícone de Menu"></button>
         </section>
+        <dialog id="header-user-menu">
+            <h2>Menu</h2>
+            <button id="botao-header-user-menu-finalizar-sessao" type="submit">Finalizar Sessão</button>
+            <button id="botao-header-user-menu-fechar" type="button">Fechar Menu</button>
+        </dialog>
     </header>
     <nav>
         <a href="index.html" id="nav-active">Home</a>

@@ -10,6 +10,25 @@
     =================
 */
 
+/*--- Aviso de Sessão Expirada ---*/
+
+#header-user-sessao-expirada {
+    text-align: center;
+}
+#header-user-sessao-expirada h2 {
+    font-size: 2em;
+}
+#header-user-sessao-expirada p {
+    font-size: 1.2em;
+    margin: 20px;
+}
+#header-user-sessao-expirada button {
+    font-size: 1.5em;
+    padding: 0.3em;
+    width: 400px;
+    height: auto;
+}
+
 /*--- Produtos Disponíveis ---*/
 
 #produtos-disponiveis {
@@ -121,6 +140,12 @@
     margin: -10px 0px 10px 30px !important;
     font-weight: bold;
 }
+.revelado {
+    display: block !important;
+}
+
+/*--- Cadastro ---*/
+
 #forca-senha {
     display: grid !important;
     margin: 0px 0px 10px 20px !important;
@@ -142,8 +167,23 @@
 #forca-senha-barra-fragil {
     background-color: orangered;
 }
-.revelado {
-    display: block !important;
+
+/*--- Login ---*/
+
+#mensagem-erro-login-bloqueado, #mensagem-erro-login-perfil-bloqueado {
+    margin: 20px 0px 0px 0px !important;
+    font-size: 1.2em;
+    text-align: center;
+}
+#header-user-necessario-entrar-perfil, #header-user-necessario-entrar-carrinho, #header-user-necessario-admin {
+    text-align: center;
+}
+#header-user-necessario-entrar-perfil button, #header-user-necessario-entrar-carrinho button, #header-user-necessario-admin button {
+    display: block;
+    font-size: 1.5em;
+    padding: 0.3em;
+    width: 100%;
+    height: auto;
 }
 
 /*
@@ -275,9 +315,7 @@
     background-color: rgb(115, 1, 1);
 }
 #perfil-excluir-conta-dialogo {
-    color: #b0d7fc;
     border-color: red;
-    background-color: #040f1b;
 }
 #botao-perfil-excluir-conta-cancelar {
     background-color: #b0d7fc !important;

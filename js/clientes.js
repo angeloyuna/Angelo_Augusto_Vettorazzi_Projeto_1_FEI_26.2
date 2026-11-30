@@ -1,7 +1,130 @@
 var {IDsCadastrados, nomesCadastrados, cpfCadastrados, emailCadastrados, telefonesCadastrados, hashesCadastrados, saltCadastrados} = await import("./storage.js");
-var {atualizarIDsCadastrados, atualizarNomesCadastrados, atualizarCpfCadastrados, atualizarEmailCadastrados, atualizarTelefonesCadastrados, atualizarHashesCadastradas, atualizarSaltCadastradas, atualizarIndexPerfilLogado} = await import("./storage.js");
-var {indexPerfilLogado} = await import("./storage.js");
+var {atualizarIDsCadastrados, atualizarTiposPerfisCadastrados, atualizarNomesCadastrados, atualizarCpfCadastrados, atualizarEmailCadastrados, atualizarTelefonesCadastrados, atualizarHashesCadastradas, atualizarSaltCadastradas, atualizarIndexPerfilLogado, atualizarTentativasIncorretasLogin, atualizarIsLoginBloqueado, atualizarPerfisBloqueados} = await import("./storage.js");
+var {indexPerfilLogado, tentativasIncorretasLogin, isLoginBloqueado, tiposPerfisCadastrados, perfisBloqueados} = await import("./storage.js");
 var {obterHashSaltSenha, verificarValidadeSenhaComHash} = await import("./auth.js");
+var {mostrarMensagemErroLoginInvalido, esconderMensagemErroLoginInvalido, mostrarMensagemErroLoginPerfilBloqueado, esconderMensagemErroLoginPerfilBloqueado} = await import("./ui.js");
+
+// ==================
+//       Geral
+// ==================
+
+if (indexPerfilLogado == undefined) {
+    atualizarIndexPerfilLogado(undefined)
+}
+
+// Pré-Criação de  Conta Admin
+
+if (IDsCadastrados[0] != "C001") {
+
+    const IDsCadastradosAtuais = IDsCadastrados;
+    IDsCadastradosAtuais.push("C001");
+    atualizarIDsCadastrados(IDsCadastradosAtuais);
+
+    const tiposPerfisCadastradosAtuais = tiposPerfisCadastrados;
+    tiposPerfisCadastradosAtuais.push("admin");
+    atualizarTiposPerfisCadastrados(tiposPerfisCadastradosAtuais);
+
+    const nomesCadastrosAtuais = nomesCadastrados;
+    nomesCadastrosAtuais.push("Enna Malryn");
+    atualizarNomesCadastrados(nomesCadastrosAtuais);
+
+    const cpfCadastrosAtuais = cpfCadastrados;
+    cpfCadastrosAtuais.push("000.000.000-00")
+    atualizarCpfCadastrados(cpfCadastrosAtuais);
+
+    const emailCadastradosAtuais = emailCadastrados;
+    emailCadastradosAtuais.push("contact@ennafishingwares.com");
+    atualizarEmailCadastrados(emailCadastradosAtuais);
+
+    const telefonesCadastrosAtuais = telefonesCadastrados;
+    telefonesCadastrosAtuais.push("+00 (00) 0000-0000");
+    atualizarTelefonesCadastrados(telefonesCadastrosAtuais);
+
+    const hashesCadastrosAtuais = hashesCadastrados;
+    hashesCadastrosAtuais.push("f56df4cea378aebcba502946346923b83a7360e723bd90289e6aefa66ca66986");
+    atualizarHashesCadastradas(hashesCadastrosAtuais);
+
+    const saltCadastradosAtuais = saltCadastrados;
+    saltCadastradosAtuais.push("940051c8f2a3fff83a5a421103775283");
+    atualizarSaltCadastradas(saltCadastradosAtuais);
+
+    const perfisBloqueadosAtuais = perfisBloqueados;
+    perfisBloqueadosAtuais.push(false);
+    atualizarPerfisBloqueados(perfisBloqueadosAtuais);
+}
+
+// Pré-Criação de Conta Bloqueada
+
+if (IDsCadastrados[1] != "C002") {
+
+    const IDsCadastradosAtuais = IDsCadastrados;
+    IDsCadastradosAtuais.push("C002");
+    atualizarIDsCadastrados(IDsCadastradosAtuais);
+
+    const tiposPerfisCadastradosAtuais = tiposPerfisCadastrados;
+    tiposPerfisCadastradosAtuais.push("cliente");
+    atualizarTiposPerfisCadastrados(tiposPerfisCadastradosAtuais);
+
+    const nomesCadastrosAtuais = nomesCadastrados;
+    nomesCadastrosAtuais.push("Perfil Bloqueado");
+    atualizarNomesCadastrados(nomesCadastrosAtuais);
+
+    const cpfCadastrosAtuais = cpfCadastrados;
+    cpfCadastrosAtuais.push("010.010.010-11")
+    atualizarCpfCadastrados(cpfCadastrosAtuais);
+
+    const emailCadastradosAtuais = emailCadastrados;
+    emailCadastradosAtuais.push("perfilbloqueado@gmail.com");
+    atualizarEmailCadastrados(emailCadastradosAtuais);
+
+    const telefonesCadastrosAtuais = telefonesCadastrados;
+    telefonesCadastrosAtuais.push("+01 (01) 0101-0101");
+    atualizarTelefonesCadastrados(telefonesCadastrosAtuais);
+
+    const hashesCadastrosAtuais = hashesCadastrados;
+    hashesCadastrosAtuais.push("677e277a4d1c7c1a0513f2343c5dc56696e130eccc2e581ecd33c337bd7d7a86");
+    atualizarHashesCadastradas(hashesCadastrosAtuais);
+
+    const saltCadastradosAtuais = saltCadastrados;
+    saltCadastradosAtuais.push("c4e9cb9193a7ae90f11e6bef480acdb3");
+    atualizarSaltCadastradas(saltCadastradosAtuais);
+
+    const perfisBloqueadosAtuais = perfisBloqueados;
+    perfisBloqueadosAtuais.push(true);
+    atualizarPerfisBloqueados(perfisBloqueadosAtuais);
+}
+
+// Finalizando Seção
+
+const botaoHeaderUserMenuFinalizarSessao = document.getElementById("botao-header-user-menu-finalizar-sessao");
+
+function finalizarSessao() {
+    atualizarIndexPerfilLogado(undefined);
+    window.location.href = "../html/index.html";
+}
+
+botaoHeaderUserMenuFinalizarSessao.addEventListener("click", finalizarSessao);
+
+// Expiração de Sessão
+
+if (indexPerfilLogado != "undefined" && indexPerfilLogado != null && indexPerfilLogado != "null") {
+    
+    const expiracaoSessaoTempo = document.getElementById("expiracao-sessao-tempo");
+
+    async function decrementarTempoSessao() {
+        for (let i = 30; i >= 0; i--) {
+            expiracaoSessaoTempo.textContent = ` ${i}m`;
+            await new Promise((resolve) => setTimeout(resolve, 60000));
+
+            if (i == 1) {
+                atualizarIndexPerfilLogado(undefined);
+                window.location.href = "../html/index.html?sessaoExpirada=true";
+            }
+        }
+    }
+
+    decrementarTempoSessao();
+}
 
 // ==================
 //      Cadastro
@@ -58,6 +181,16 @@ if (document.querySelector("#cadastro-header")) {
             nomesCadastrosAtuais.push(inputCadastroNome.value);
             atualizarNomesCadastrados(nomesCadastrosAtuais);
 
+            const tiposPerfisCadastradosAtuais = tiposPerfisCadastrados;
+
+            if (inputCadastroEmail.value == "contact@ennafishingwares.com") {
+                tiposPerfisCadastradosAtuais.push("admin");
+            } else {
+                tiposPerfisCadastradosAtuais.push("cliente")
+            }
+
+            atualizarTiposPerfisCadastrados(tiposPerfisCadastradosAtuais);
+
             const cpfCadastrosAtuais = cpfCadastrados;
             cpfCadastrosAtuais.push(inputCadastroCPF.value);
             atualizarCpfCadastrados(cpfCadastrosAtuais);
@@ -79,6 +212,10 @@ if (document.querySelector("#cadastro-header")) {
             const hashesCadastrosAtuais = hashesCadastrados;
             hashesCadastrosAtuais.push(hash);
             atualizarHashesCadastradas(hashesCadastrosAtuais);
+
+            const perfisBloqueadosAtuais = perfisBloqueados;
+            perfisBloqueadosAtuais.push(false);
+            atualizarPerfisBloqueados(perfisBloqueadosAtuais);
         }
 
 
@@ -91,9 +228,15 @@ if (document.querySelector("#cadastro-header")) {
 //      Perfil
 // ==================
 
-// Carregamento de Dados Atuais
 
 if (document.querySelector("#usuario-perfil")) {
+
+    if (indexPerfilLogado == undefined || indexPerfilLogado == "undefined") {
+        window.location.href = "../html/login.html?necessarioEntrarPerfil=true";
+    }
+
+    // Carregamento de Dados Atuais
+
 
     var {obterEditarNomeValido, obterEditarCpfValido, obterEditarEmailValido, obterEditarTelefoneValido, obterEditarInserirValida, obterEditarNovaSenhaValida, obterExcluirContaConfirmacaoSenhaValida} = await import("./ui.js")
 
@@ -267,5 +410,129 @@ if (document.querySelector("#usuario-perfil")) {
 
     botaoPerfilExcluirContaConfirmacao.addEventListener("click", excluirConta);
     
+}
 
+// ==================
+//       Login
+// ==================
+
+// Entrando em uma Conta
+
+if (document.querySelector("#login-header")) {
+
+    const inputLoginEmail = document.getElementById("input-login-email");
+    const inputLoginSenha = document.getElementById("input-login-senha");
+    const mensagemErroLoginInvalido = document.getElementById("mensagem-erro-login-invalido");
+    const mensagemErroLoginBloqueado = document.getElementById("mensagem-erro-login-bloqueado");
+    const mensagemErroLoginPerfilBloqueado = document.getElementById("mensagem-erro-login-perfil-bloqueado");
+    const loginBloqueadoSegundos = document.getElementById("login-bloqueado-segundos");
+
+    const botaoLoginSubmeter = document.getElementById("botao-login-submeter");
+
+    async function bloquearLogin() {
+
+        botaoLoginSubmeter.disabled = true;
+        botaoLoginSubmeter.style.opacity = "0.5";
+        botaoLoginSubmeter.style.cursor = "not-allowed";
+        mensagemErroLoginBloqueado.classList.add("revelado");
+
+        for (let i = 59; i >= 0; i--) {
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+            loginBloqueadoSegundos.textContent = ` ${i}s`
+        }
+
+        botaoLoginSubmeter.disabled = false;
+        botaoLoginSubmeter.style.opacity = "revert";
+        botaoLoginSubmeter.style.cursor = "revert";
+        mensagemErroLoginBloqueado.classList.remove("revelado");
+        
+        atualizarTentativasIncorretasLogin(0);
+        atualizarIsLoginBloqueado(false);    
+
+        window.location.reload();
+    }
+
+    if (isLoginBloqueado && isLoginBloqueado != "false") {
+        await bloquearLogin();
+    }
+
+    async function entrarEmConta() {
+
+        let indexPerfilEntrar = emailCadastrados.indexOf(inputLoginEmail.value);
+
+        if (perfisBloqueados[indexPerfilEntrar] == true) {
+            esconderMensagemErroLoginInvalido(mensagemErroLoginInvalido);
+            mostrarMensagemErroLoginPerfilBloqueado(mensagemErroLoginPerfilBloqueado);
+        } else {
+
+            esconderMensagemErroLoginPerfilBloqueado(mensagemErroLoginPerfilBloqueado);
+
+            if (tentativasIncorretasLogin == undefined) {
+                tentativasIncorretasLogin = 0;
+                atualizarTentativasIncorretasLogin(tentativasIncorretasLogin);
+            }
+
+            if (indexPerfilEntrar != -1) {
+
+                let indexPerfilSalt = saltCadastrados[indexPerfilEntrar];
+                let indexPerfilHash = hashesCadastrados[indexPerfilEntrar];
+
+                let senhaCorreta = await verificarValidadeSenhaComHash(inputLoginSenha.value, indexPerfilSalt, indexPerfilHash);
+
+                if (senhaCorreta) {
+                    atualizarIndexPerfilLogado(indexPerfilEntrar);
+                    atualizarTentativasIncorretasLogin(0);
+
+                    const parametros = new URLSearchParams(window.location.search);
+
+                    if (parametros.has("necessarioAdmin") && tiposPerfisCadastrados[indexPerfilEntrar] == "admin") {
+                        if (parametros.get("necessarioAdmin")) {
+                            window.location.href = "../html/relatorios.html";
+                        }
+                    } else if (parametros.has("necessarioEntrarCarrinho")) {
+                        if (parametros.get("necessarioEntrarCarrinho")) {
+                            window.location.href = "../html/loja.html";
+                        } 
+                    } else {
+                        window.location.href = "../html/perfil.html";
+                    }
+                    
+                } else {
+                    mostrarMensagemErroLoginInvalido(mensagemErroLoginInvalido);
+
+                    tentativasIncorretasLogin = parseInt(tentativasIncorretasLogin) + 1;
+                    atualizarTentativasIncorretasLogin(tentativasIncorretasLogin);
+                
+                    if (tentativasIncorretasLogin > 2) {
+                        atualizarIsLoginBloqueado(true);
+                        window.location.reload();
+                    }
+                }
+
+            } else {
+                mostrarMensagemErroLoginInvalido(mensagemErroLoginInvalido);
+
+                tentativasIncorretasLogin = parseInt(tentativasIncorretasLogin) + 1;
+                atualizarTentativasIncorretasLogin(tentativasIncorretasLogin);
+                
+                if (tentativasIncorretasLogin > 2) {
+                    atualizarIsLoginBloqueado(true);
+                    window.location.reload();
+                }
+            }
+        }
+    }
+
+    botaoLoginSubmeter.addEventListener("click", entrarEmConta);
+}
+
+// ==================
+//     Relatórios
+// ==================
+
+if (document.querySelector("#relatorios")) {
+
+    if ((indexPerfilLogado == undefined || indexPerfilLogado == "undefined") || (tiposPerfisCadastrados[indexPerfilLogado] != "admin")) {
+        window.location.href = "../html/login.html?necessarioAdmin=true";
+    }
 }

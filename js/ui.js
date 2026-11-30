@@ -1,4 +1,4 @@
-var {indexPerfilLogado, nomesCadastrados, hashesCadastrados, saltCadastrados} = await import("./storage.js");
+var {indexPerfilLogado, nomesCadastrados, hashesCadastrados, saltCadastrados, tiposPerfisCadastrados} = await import("./storage.js");
 var {obterHashSaltSenha, verificarValidadeSenhaComHash} = await import("./auth.js");
 
 
@@ -161,8 +161,10 @@ function atualizarIndForcaSenha(elementInput, elementForcaSenhaBarra) {
 }
 
 // ==================
-//        Nav
+//      Header
 // ==================
+
+const parametros = new URLSearchParams(window.location.search);
 
 // Carregamento de Nome de Usuário e Botões Cadastro, Login, Perfil
 
@@ -182,6 +184,120 @@ if (indexPerfilLogado == undefined || indexPerfilLogado == "undefined") {
     headerUserBotaoLogin.hidden = true;
     headerUserBotaoPerfil.hidden = false;
 }
+
+// Mudanças Admin
+
+const headerUserBotaoRelatorios = document.getElementById("header-user-botao-relatorios");
+
+if (tiposPerfisCadastrados[indexPerfilLogado] == "admin") {
+    headerUserBotaoRelatorios.style.display = "revert"
+    headerUserUsuarioNome.classList.add("header-user-p-admin");
+}
+
+// Abrindo o Menu
+
+const headerUserMenu = document.getElementById("header-user-menu");
+
+const botaoHeaderUserAbrirMenu = document.getElementById("botao-header-user-abrir-menu");
+const botaoHeaderUserMenuFinalizarSessao = document.getElementById("botao-header-user-menu-finalizar-sessao");
+const botaoHeaderUserMenuFechar = document.getElementById("botao-header-user-menu-fechar");
+
+
+function abrirMenu() {
+    headerUserMenu.showModal();
+
+    if (indexPerfilLogado == undefined || indexPerfilLogado == "undefined") {
+        botaoHeaderUserMenuFinalizarSessao.style.display = "none";
+    } 
+}
+
+function fecharMenu() {
+    headerUserMenu.close();
+}
+
+botaoHeaderUserAbrirMenu.addEventListener("click", abrirMenu);
+botaoHeaderUserMenuFechar.addEventListener("click", fecharMenu);
+
+// Texto Expiração de Sessão
+
+if (indexPerfilLogado != "undefined" && indexPerfilLogado != null && indexPerfilLogado != "") {
+
+    const headerUserExpiracaoSessao = document.getElementById("header-user-expiracao-sessao");
+    headerUserExpiracaoSessao.textContent = "Expiração de Sessão: ";
+    const expiracaoSessaoTempo = document.createElement("b");
+    expiracaoSessaoTempo.id = "expiracao-sessao-tempo";
+    headerUserExpiracaoSessao.append(expiracaoSessaoTempo);
+
+}
+
+// Aviso de Sessão Expirada
+
+if (document.querySelector("#header-user-sessao-expirada")) {
+
+    const headerUserSessaoExpirada = document.getElementById("header-user-sessao-expirada");
+    const botaoHeaderUserSessaoFechar = document.getElementById("botao-header-user-sessao-fechar");
+
+    if (parametros.has("sessaoExpirada")) {
+        if (parametros.get("sessaoExpirada")) {
+            headerUserSessaoExpirada.showModal();
+        }
+    }
+
+    function fecharAvisoSessaoExpirada() {
+        headerUserSessaoExpirada.close();
+    }
+
+    botaoHeaderUserSessaoFechar.addEventListener("click", fecharAvisoSessaoExpirada);
+}
+
+// Aviso de Necessidade de Entrar para acessar perfil.html
+
+if (document.querySelector("#header-user-necessario-entrar-perfil")) {
+
+    const headerUserNecessarioEntrarPerfil = document.getElementById("header-user-necessario-entrar-perfil");
+    const botaoHeaderUserNecessarioEntrarPerfilFechar = document.getElementById("botao-header-user-necessario-entrar-perfil-fechar");
+
+    if (parametros.has("necessarioEntrarPerfil")) {
+        if (parametros.get("necessarioEntrarPerfil")) {
+            headerUserNecessarioEntrarPerfil.showModal();
+        }
+    }
+
+    botaoHeaderUserNecessarioEntrarPerfilFechar.addEventListener("click", () => headerUserNecessarioEntrarPerfil.close())
+}
+
+// Aviso de Necessidade de Entrar para Finalizar Compra
+
+if (document.querySelector("#header-user-necessario-entrar-carrinho")) {
+
+    const headerUserNecessarioEntrarCarrinho = document.getElementById("header-user-necessario-entrar-carrinho");
+    const botaoHeaderUserNecessarioEntrarCarrinhoFechar = document.getElementById("botao-header-user-necessario-entrar-carrinho-fechar");
+
+    if (parametros.has("necessarioEntrarCarrinho")) {
+        if (parametros.get("necessarioEntrarCarrinho")) {
+            headerUserNecessarioEntrarCarrinho.showModal();
+        }
+    }
+
+    botaoHeaderUserNecessarioEntrarCarrinhoFechar.addEventListener("click", () => headerUserNecessarioEntrarCarrinho.close())
+}
+
+// Aviso de Restrito a Administradores
+
+if (document.querySelector("#header-user-necessario-admin")) {
+
+    const headerUserNecessarioAdmin = document.getElementById("header-user-necessario-admin");
+    const botaoHeaderUserNecessarioAdminFechar = document.getElementById("botao-header-user-necessario-admin-fechar");
+
+    if (parametros.has("necessarioAdmin")) {
+        if (parametros.get("necessarioAdmin")) {
+            headerUserNecessarioAdmin.showModal();
+        }
+    }
+
+    botaoHeaderUserNecessarioAdminFechar.addEventListener("click", () => headerUserNecessarioAdmin.close())
+}
+
 
 // ==================
 //      Cadastro
@@ -470,4 +586,24 @@ export function obterEditarNovaSenhaValida() {
 
 export function obterExcluirContaConfirmacaoSenhaValida() {
     return excluirContaConfirmacaoSenhaValida;
+}
+
+// ==================
+//       Login
+// ==================
+
+export function mostrarMensagemErroLoginInvalido(mensagemErro) {
+   mensagemErro.classList.add("revelado");
+}
+
+export function esconderMensagemErroLoginInvalido(mensagemErro) {
+   mensagemErro.classList.remove("revelado");
+}
+
+export function mostrarMensagemErroLoginPerfilBloqueado(mensagemErro) {
+   mensagemErro.classList.add("revelado");
+}
+
+export function esconderMensagemErroLoginPerfilBloqueado(mensagemErro) {
+   mensagemErro.classList.remove("revelado");
 }

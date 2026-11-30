@@ -86,21 +86,18 @@ Para acessar estes elementos presentes na seção de Carrinho no documento [loja
 </div>
 ```
 
-### Telas Ocultas
+## Usuários Para Visualização de Certos Elementos
 
-<ins>perfil.html e relatorios.html</ins>
+### Usuário Admin
 
-Como estes documentos necessitam de um usúario conectado a uma conta para acessarem eles, a falta de integração com um sistema de usuário funcionável faz com que acessar esses documentos, através da página inicial [index.html](html/index.html) e os outros documentos acessíveis através dela, necessite uma mudança direta da URL da página do navegador que está acessando o site. Esse processo de mudar a URL é feito dessa forma:
+Este usuário administrador é criado automaticamente ao entrar no website. Caso gostaria de verificar as funcionalidades apenas visíveis para administradores, apenas coloque esses dados na seção de "Entrar".
 
-<b>Antes</b> (index.html é apenas um exemplo, essa mudança não necessita começar nesse documento)
+- E-mail: contact@ennafishingwares.com
+- Senha: ennamalryn!123
 
-```
-../Angelo_Augusto_Vettorazzi_FEI_26.2/html/index.html
-```
+### Usuário Bloqueado
 
-<b>Depois</b>
+Este usuário não é permitido para ser entrado, logo ele demonstrará uma mensagem de erro única ao tentar entrar nele.
 
-```
-../Angelo_Augusto_Vettorazzi_FEI_26.2/html/perfil.html
-../Angelo_Augusto_Vettorazzi_FEI_26.2/html/relatorios.html
-```
+- E-mail: perfilbloqueado@gmail.com
+- Senha: bloqueado010!

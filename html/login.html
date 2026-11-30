@@ -6,6 +6,7 @@
     <title>Login - Enna's Fishing Wares</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/componentes.css">
+    <link rel="stylesheet" href="../css/relatorios.css">
     <link rel="stylesheet" href="../css/responsivo.css">
 </head>
 <body>
@@ -15,12 +16,34 @@
             <h1>Enna's Fishing Wares</h1>
         </section>
         <section id="header-user">
+            <p id="header-user-expiracao-sessao"></p>
             <p id="header-user-usuario-nome"></p>
             <a id="header-user-botao-cadastro"  href="cadastro.html" hidden>Cadastrar</a>
             <a id="header-user-botao-login" class="header-user-botao-login-in" href="login.html" hidden>Entrar</a>
             <a id="header-user-botao-perfil" href="perfil.html" hidden>Meu perfil</a>
-            <button id="header-user-abrir-menu"><img src="../img/header/menu.png" alt="Ícone de Menu"></button>
+            <a id="header-user-botao-relatorios" href="relatorios.html" class="header-user-botao-admin">Relatórios</a>
+            <button id="botao-header-user-abrir-menu" type="button"><img src="../img/header/menu.png" alt="Ícone de Menu"></button>
         </section>
+        <dialog id="header-user-menu">
+            <h2>Menu</h2>
+            <button id="botao-header-user-menu-finalizar-sessao" type="submit">Finalizar Sessão</button>
+            <button id="botao-header-user-menu-fechar" type="button">Fechar Menu</button>
+        </dialog>
+        <dialog id="header-user-necessario-entrar-perfil">
+            <h2>Necessário Entrar</h2>
+            <p>Para acessar a página de Perfil, é necessário entrar em uma conta.</p>
+            <button id="botao-header-user-necessario-entrar-perfil-fechar" type="button">Fechar</button>
+        </dialog>
+        <dialog id="header-user-necessario-entrar-carrinho">
+            <h2>Necessário Entrar</h2>
+            <p>Para finalizar a sua compra na página de Loja, é necessário entrar em uma conta.</p>
+            <button id="botao-header-user-necessario-entrar-carrinho-fechar" type="button">Fechar</button>
+        </dialog>
+        <dialog id="header-user-necessario-admin">
+            <h2>Restrito a Administradores</h2>
+            <p>Para acessar a página de relatórios, é necessário entrar em uma conta administradora.</p>
+            <button id="botao-header-user-necessario-admin-fechar" type="button">Fechar</button>
+        </dialog>
     </header>
     <nav>
         <a href="index.html" id="nav-active">Home</a>
@@ -28,14 +51,17 @@
     </nav>
     <main id="usuario-cadastro-login">
         <section id="caixa-cadastro-login">
-            <h2>Login</h2>
+            <h2 id="login-header">Login</h2>
             <form id="form-login" class="form-cadastro-login-elements">
                 <label for="input-login-email">E-mail</label>
                 <input id="input-login-email" type="email" required placeholder="Ex: nome@exemplo.com" nome="loginEmail">
                 <label for="input-login-senha">Senha</label>
                 <input id="input-login-senha" type="password" required nome="loginSenha">
+                <p id="mensagem-erro-login-invalido" class="mensagem-erro">E-mail ou senha inválidos</p>
                 <a href="cadastro.html">Não possui uma conta? Cadastre-se aqui</a>
-                <button id="botao-login-submeter" type="submit" name="submeterLogin">Entrar</button>
+                <p id="mensagem-erro-login-bloqueado" class="mensagem-erro">3 Tentativas Incorretas. Desbloqueando em<b id="login-bloqueado-segundos"> 60s</b></p>
+                <p id="mensagem-erro-login-perfil-bloqueado" class="mensagem-erro">Perfil Bloqueado. Necessário usar outra conta.</p>
+                <button id="botao-login-submeter" required type="button" name="submeterLogin">Entrar</button>
             </form>
         </section>
     </main>
@@ -66,6 +92,7 @@
             </form>
         </section>
     </footer>
+    <script type="module" src="../js/clientes.js"></script>
     <script type="module" src="../js/ui.js"></script>
 </body>
 </html>
