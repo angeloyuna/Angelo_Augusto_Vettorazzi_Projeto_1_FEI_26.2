@@ -48,6 +48,8 @@ function lerLocalStorageArray(key) {
     }
 }
 
+// Arrays de Clientes
+
 export var IDsCadastrados = lerLocalStorageArray("localIDsCadastrados");
 export var tiposPerfisCadastrados = lerLocalStorageArray("localTiposPerfisCadastrados")
 export var nomesCadastrados = lerLocalStorageArray("localNomesCadastrados");
@@ -58,6 +60,19 @@ export var hashesCadastrados = lerLocalStorageArray("localHashesCadastrados");
 export var saltCadastrados = lerLocalStorageArray("localSaltCadastrados");
 export var perfisBloqueados = lerLocalStorageArray("localPerfisBloqueados")
 
+// Arrays de Produtos
+
+export var produtosDaLoja = lerLocalStorageArray("localProdutosDaLoja");
+
+export var nomeProdutosDaLoja = lerLocalStorageArray("localNomeProdutosDaLoja");
+export var descricaoProdutosDaLoja = lerLocalStorageArray("localDescricaoProdutosDaLoja");
+export var precoProdutosDaLoja = lerLocalStorageArray("localPrecoProdutosDaLoja");
+export var botaoIdsProdutosDaLoja = lerLocalStorageArray("localBotaoIdsProdutosDaLoja");
+export var imgSrcProdutosDaLoja = lerLocalStorageArray("localImgSrcProdutosDaLoja");
+export var imgAltProdutosDaLoja = lerLocalStorageArray("localImgAltProdutosDaLoja");
+export var disponibilidadeProdutosDaLoja = lerLocalStorageArray("localDisponibilidadeProdutosDaLoja");
+
+// Métodos de Exportação de Clientes
 
 export function atualizarIDsCadastrados(array) {
     localStorage.setItem("localIDsCadastrados", JSON.stringify(array));
@@ -93,4 +108,38 @@ export function atualizarSaltCadastradas(array) {
 
 export function atualizarPerfisBloqueados(array) {
     localStorage.setItem("localPerfisBloqueados", JSON.stringify(array));
+}
+
+// Métodos de Exportação de Produtos
+
+export function atualizarProdutosDaLoja(array) {
+    localStorage.setItem("localProdutosDaLoja", JSON.stringify(array));
+}
+
+export function atualizarNomeProdutosDaLoja(array) {
+    localStorage.setItem("localNomeProdutosDaLoja", JSON.stringify(array));
+}
+
+export function atualizarDescricaoProdutosDaLoja(array) {
+    localStorage.setItem("localDescricaoProdutosDaLoja", JSON.stringify(array));
+}
+
+export function atualizarPrecoProdutosDaLoja(array) {
+    localStorage.setItem("localPrecoProdutosDaLoja", JSON.stringify(array));
+}
+
+export function atualizarBotaoIdsProdutosDaLoja(array) {
+    localStorage.setItem("localBotaoIdsProdutosDaLoja", JSON.stringify(array));
+}
+
+export function atualizarImgSrcProdutosDaLoja(array) {
+    localStorage.setItem("localImgSrcProdutosDaLoja", JSON.stringify(array));
+}
+
+export function atualizarImgAltProdutosDaLoja(array) {
+    localStorage.setItem("localImgAltProdutosDaLoja", JSON.stringify(array));
+}
+
+export function atualizarDisponibilidadeProdutosDaLoja(array) {
+    localStorage.setItem("localDisponibilidadeProdutosDaLoja", JSON.stringify(array));
 }

@@ -64,6 +64,10 @@
     margin: 7px;
     overflow-y: scroll;
 }
+.info-produto .preco-botao-produto button {
+    margin-left: 10px
+}
+
 .preco-botao-produto h4 {
     display: inline-flex;
     margin-top: 10px;
